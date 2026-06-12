@@ -56,6 +56,30 @@ class Vector {
 			return ret;
 		}
 
+		K norm_1(void) {
+			K ret{};
+			for (std::size_t i = 0; i < vec.size(); i++) {
+				ret += std::abs(vec[i]);
+			}
+			return ret;
+		}
+
+		K norm(void) {
+			K ret{};
+			for (std::size_t i = 0; i < vec.size(); i++) {
+				ret += vec[i] * vec[i];
+			}
+			return std::sqrt(ret);
+		}
+
+		K norm_inf(void) {
+			K ret{};
+			for (std::size_t i = 0; i < vec.size(); i++) {
+				ret = std::max(std::abs(ret), vec[i]);
+			}
+			return ret;
+		}
+
 
 		K& operator[](std::size_t idx) {
 			if (idx >= vec.size()) throw std::out_of_range("[operator[]] Invalid vector index\n");
