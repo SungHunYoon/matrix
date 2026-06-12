@@ -18,5 +18,6 @@ int main(int argc, char *argv[]) {
 	std::cout << linear_combination(e, {10.0f, -2.0f, 0.5f}) << "\n";
 	std::vector<Vector<float>> v = {v1, v2};
 	std::cout << linear_combination(v, {10.0f, -2.0f}) << "\n";
+	
 	return 0;
 }

@@ -5,7 +5,7 @@
 int main(int argc, char *argv[]) {
 	(void)argc;
 	(void)argv;
-	
+
 	Vector<float> u{2.0f, 3.0f};
 	const Vector<float> v{5.0f, 7.0f};
 

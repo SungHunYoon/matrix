@@ -3,6 +3,7 @@
 #include <vector>
 #include <stdexcept>
 #include <iostream>
+#include "math_util.hpp"
 
 template <typename K>
 class Vector {
@@ -27,14 +28,14 @@ class Vector {
 		}
 
 		void add(const Vector<K> &rhs) {
-			if (vec.size() != rhs.vec.size()) throw std::runtime_error("[add] Different vector size\n");
+			if (this->size() != rhs.vec.size()) throw std::runtime_error("[add] Different vector size\n");
 			for (std::size_t i = 0; i < vec.size(); i++) {
 				vec[i] += rhs.vec[i];
 			}
 		}
 
 		void sub(const Vector<K> &rhs) {
-			if (vec.size() != rhs.vec.size()) throw std::runtime_error("[sub] Different vector size\n");
+			if (this->size() != rhs.vec.size()) throw std::runtime_error("[sub] Different vector size\n");
 			for (std::size_t i = 0; i < vec.size(); i++) {
 				vec[i] -= rhs.vec[i];
 			}
@@ -44,6 +45,15 @@ class Vector {
 			for (std::size_t i = 0; i < vec.size(); i++) {
 				vec[i] *= scalar;
 			}
+		}
+
+		K dot(const Vector<K> &rhs) {
+			if (this->size() != rhs.size()) throw std::runtime_error("[dot] Different vector size\n");
+			K ret{};
+			for (std::size_t i = 0; i < vec.size(); i++) {
+				ret = mul_add(vec[i], rhs[i], ret);
+			}
+			return ret;
 		}
 
 
@@ -96,4 +106,3 @@ std::ostream& operator<<(std::ostream &out, const Vector<K> &rhs) {
 	out << "]";
 	return out;
 }
-

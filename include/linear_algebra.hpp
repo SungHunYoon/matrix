@@ -5,19 +5,6 @@
 #include "vector.hpp"
 
 template <typename K>
-K mul_add(const K &a, const K &b, const K &c) {
-	return a * b + c;
-}
-
-float mul_add(const float &a, const float &b, const float &c) {
-	return std::fma(a, b, c);
-}
-
-double mul_add(const double &a, const double &b, const double &c) {
-	return std::fma(a, b, c);
-}
-
-template <typename K>
 Vector<K> linear_combination(const std::vector<Vector<K>> &lhs, const std::vector<K> &scalar) {
 	if (lhs.empty()) {
 		return Vector<K>(0, K{});
