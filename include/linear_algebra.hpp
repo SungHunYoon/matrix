@@ -30,5 +30,10 @@ K lerp(const K &u, const K &v, const float &t) {
 
 template <typename K>
 K angle_cos(const Vector<K> u, const Vector<K> v) {
+	K norm_u = u.norm();
+	K norm_v = v.norm();
+
+	if (norm_u == K{} || norm_v == K{}) throw std::runtime_error("[angle_cos] contain zero vector\n");
+
 	return u.dot(v) / (u.norm() * v.norm());
 }
