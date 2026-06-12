@@ -1,3 +1,5 @@
+#pragma once
+
 #include <vector>
 #include <stdexcept>
 #include <iostream>
@@ -8,6 +10,9 @@ class Vector {
 		std::vector<K> vec;
 
 	public:
+		Vector(const std::size_t size) : vec(size) {}
+		Vector(const std::size_t size, const K &value) : vec(size, value) {}
+		Vector(const std::vector<K> values) : vec(values) {}
 		Vector(std::initializer_list<K> values) : vec(values) {}
 		Vector& operator=(const Vector<K> &rhs) {
 			if (this == &rhs) return *this;
@@ -17,29 +22,19 @@ class Vector {
 		Vector(const Vector<K> &rhs) : vec(rhs.vec) {}
 		~Vector() {}
 
-		K& operator[](std::size_t idx) {
-			if (idx >= vec.size()) throw std::out_of_range("Invalid vector index\n");
-			return vec[idx];
-		}
-
-		const K& operator[](std::size_t idx) const {
-			if (idx >= vec.size()) throw std::out_of_range("Invalid vector index\n");
-			return vec[idx];
-		}
-
 		std::size_t size(void) const {
 			return vec.size();
 		}
 
 		void add(const Vector<K> &rhs) {
-			if (vec.size() != rhs.vec.size()) throw std::runtime_error("Different vector size\n");
+			if (vec.size() != rhs.vec.size()) throw std::runtime_error("[add] Different vector size\n");
 			for (std::size_t i = 0; i < vec.size(); i++) {
 				vec[i] += rhs.vec[i];
 			}
 		}
 
 		void sub(const Vector<K> &rhs) {
-			if (vec.size() != rhs.vec.size()) throw std::runtime_error("Different vector size\n");
+			if (vec.size() != rhs.vec.size()) throw std::runtime_error("[sub] Different vector size\n");
 			for (std::size_t i = 0; i < vec.size(); i++) {
 				vec[i] -= rhs.vec[i];
 			}
@@ -50,6 +45,43 @@ class Vector {
 				vec[i] *= scalar;
 			}
 		}
+
+
+		K& operator[](std::size_t idx) {
+			if (idx >= vec.size()) throw std::out_of_range("[operator[]] Invalid vector index\n");
+			return vec[idx];
+		}
+
+		const K& operator[](std::size_t idx) const {
+			if (idx >= vec.size()) throw std::out_of_range("[operator[]] Invalid vector index\n");
+			return vec[idx];
+		}
+
+		Vector<K> operator+(const Vector<K> &rhs) const {
+			if (this->size() != rhs.size()) throw std::runtime_error("[operator+] Different vector size\n");
+			Vector<K> ret(this->size());
+			for (std::size_t i = 0; i < ret.size(); i++) {
+				ret[i] = vec[i] + rhs[i];
+			}
+			return ret;
+		}
+
+		Vector<K> operator-(const Vector<K> &rhs) const {
+			if (this->size() != rhs.size()) throw std::runtime_error("[operator-] Different vector size\n");
+			Vector<K> ret(this->size());
+			for (std::size_t i = 0; i < ret.size(); i++) {
+				ret[i] = vec[i] - rhs[i];
+			}
+			return ret;
+		}
+
+		Vector<K> operator*(const K &rhs) const {
+			Vector<K> ret(this->size());
+			for (std::size_t i = 0; i < ret.size(); i++) {
+				ret[i] = vec[i] * rhs;
+			}
+			return ret;
+		}
 };
 
 template <typename K>
@@ -58,9 +90,10 @@ std::ostream& operator<<(std::ostream &out, const Vector<K> &rhs) {
 	for (std::size_t i = 0; i < rhs.size(); i++) {
 		out << rhs[i];
 		if (i + 1 < rhs.size()) {
-			out << ",";
+			out << ", ";
 		}
 	}
 	out << "]";
 	return out;
 }
+

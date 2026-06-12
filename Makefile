@@ -7,7 +7,8 @@ CPPFLAGS := -Iinclude
 SRC_DIR := src
 OBJ_DIR := obj
 
-SRCS := $(wildcard $(SRC_DIR)/*.cpp)
+#SRCS := $(wildcard $(SRC_DIR)/*.cpp)
+SRCS := $(SRC_DIR)/main.cpp
 OBJS := $(SRCS:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 
 all: $(NAME)

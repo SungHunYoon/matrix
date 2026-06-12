@@ -1,43 +1,17 @@
 #include "vector.hpp"
 #include "matrix.hpp"
+#include "linear_algebra.hpp"
 #include <iostream>
 
 int main(int argc, char *argv[]) {
 	(void)argc;
 	(void)argv;
-	Vector<float> u{2.0f, 3.0f};
-	const Vector<float> v{5.0f, 7.0f};
-
-	std::cout << "==== Vector Add ====\n";
-	u.add(v);
-	std::cout << u << '\n';
-
-	std::cout << "==== Vector Sub ====\n";
-	u = {2.0f, 3.0f};
-	u.sub(v);
-	std::cout << u << '\n';
-
-	std::cout << "==== Vector Scale ====\n";
-	u = {2.0f, 3.0f};
-	u.scl(2.0f);
-	std::cout << u << '\n';
-
-	Matrix<float> n{{1.0f, 2.0f}, {3.0f, 4.0f}};
-	const Matrix<float> m{{7.0f, 4.0f}, {-2.0f, 2.0f}};
-
-	std::cout << "==== Matrix Add ====\n";
-	n.add(m);
-	std::cout << n << '\n';
-
-	std::cout << "==== Matrix Sub ====\n";
-	n = {{1.0f, 2.0f}, {3.0f, 4.0f}};
-	n.sub(m);
-	std::cout << n << '\n';
-
-	std::cout << "==== Matrix Scale ====\n";
-	n = {{1.0f, 2.0f}, {3.0f, 4.0f}};
-	n.scl(2.0f);
-	std::cout << n << '\n';
-
+	
+	std::cout << lerp(0.0f, 1.0f, 0.0f) << "\n";
+	std::cout << lerp(0.0f, 1.0f, 1.0f) << "\n";
+	std::cout << lerp(0.0f, 1.0f, 0.5f) << "\n";
+	std::cout << lerp(21.0f, 42.0f, 0.3f) << "\n";
+	std::cout << lerp(Vector<float>({2.0f, 1.0f}), Vector<float>({4.0f, 2.0f}), 0.3f) << "\n";
+	std::cout << lerp(Matrix<float>({{2.0f, 1.0f}, {3.0f, 4.0f}}), Matrix<float>({{20.0f, 10.0f}, {30.0f, 40.0f}}), 0.5f) << "\n";
 	return 0;
 }

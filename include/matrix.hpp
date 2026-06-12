@@ -1,3 +1,5 @@
+#pragma once
+
 #include <vector>
 #include <utility>
 #include <stdexcept>
@@ -11,12 +13,14 @@ class Matrix {
 		std::vector<K> mat;
 
 	public:
+		Matrix(const std::size_t rows, const std::size_t cols) : rows(rows), cols(cols), mat(rows * cols) {}
+		Matrix(const std::size_t rows, const std::size_t cols, const K &value) : rows(rows), cols(cols), mat(rows * cols, value) {}
 		Matrix(std::initializer_list<std::initializer_list<K>> values) {
 			rows = values.size();
 			cols = values.begin()->size();
 			mat.reserve(rows * cols);
 			for (const auto &row : values) {
-				if (cols != row.size()) throw std::runtime_error("Invalid matrix");
+				if (cols != row.size()) throw std::runtime_error("[Constructor] Invalid matrix\n");
 				for (const auto &col : row) {
 					mat.push_back(col);
 				}
@@ -32,23 +36,13 @@ class Matrix {
 		Matrix(const Matrix<K> &rhs) : rows(rhs.rows), cols(rhs.cols), mat(rhs.mat) {}
 		~Matrix() {}
 
-		K& operator()(std::size_t row, std::size_t col) {
-			if (row >= rows || col >= cols) std::out_of_range("Invalid matrix index");
-			return mat[row * cols + col];
-		}
-
-		const K& operator()(std::size_t row, std::size_t col) const {
-			if (row >= rows || col >= cols) std::out_of_range("Invalid matrix index");
-			return mat[row * cols + col];
-		}
-
 		std::pair<std::size_t, std::size_t> size(void) const {
 			return {rows, cols};
 		}
 
 		void add(const Matrix &rhs) {
 			auto [rhsRows, rhsCols] = rhs.size();
-			if (rows != rhsRows || cols != rhsCols) std::runtime_error("Different matrix size");
+			if (rows != rhsRows || cols != rhsCols) throw std::runtime_error("[add] Different matrix size\n");
 			for (std::size_t i = 0; i < mat.size(); i++) {
 				mat[i] += rhs.mat[i];
 			}
@@ -56,7 +50,7 @@ class Matrix {
 
 		void sub(const Matrix &rhs) {
 			auto [rhsRows, rhsCols] = rhs.size();
-			if (rows != rhsRows || cols != rhsCols) std::runtime_error("Different matrix size");
+			if (rows != rhsRows || cols != rhsCols) throw std::runtime_error("[sub] Different matrix size\n");
 			for (std::size_t i = 0; i < mat.size(); i++) {
 				mat[i] -= rhs.mat[i];
 			}
@@ -67,17 +61,63 @@ class Matrix {
 				mat[i] *= scalar;
 			}
 		}
+
+
+		K& operator()(std::size_t row, std::size_t col) {
+			if (row >= rows || col >= cols) throw std::out_of_range("[operator()] Invalid matrix index\n");
+			return mat[row * cols + col];
+		}
+
+		const K& operator()(std::size_t row, std::size_t col) const {
+			if (row >= rows || col >= cols) throw std::out_of_range("[operator()] Invalid matrix index\n");
+			return mat[row * cols + col];
+		}
+
+		Matrix<K> operator+(const Matrix<K> &rhs) const {
+			if (this->size() != rhs.size()) throw std::runtime_error("[operator+] Different matrix size\n");
+			auto [rhsRows, rhsCols] = rhs.size();
+			Matrix<K> ret(rhsRows, rhsCols);
+			for (std::size_t i = 0; i < rows; i++) {
+				for (std::size_t j = 0; j < cols; j++) {
+					ret(i, j) = mat[i] + rhs(i, j);
+				}
+			}
+			return ret;
+		}
+
+		Matrix<K> operator-(const Matrix<K> &rhs) const {
+			if (this->size() != rhs.size()) throw std::runtime_error("[operator-] Different matrix size\n");
+			auto [rhsRows, rhsCols] = rhs.size();
+			Matrix<K> ret(rhsRows, rhsCols);
+			for (std::size_t i = 0; i < rows; i++) {
+				for (std::size_t j = 0; j < cols; j++) {
+					ret(i, j) = mat[i] - rhs(i, j);
+				}
+			}
+			return ret;
+		}
+
+		Matrix<K> operator*(const K &rhs) const {
+			Matrix<K> ret(rows, cols);
+			for (std::size_t i = 0; i < rows; i++) {
+				for (std::size_t j = 0; j < cols; j++) {
+					ret(i, j) = mat[i * cols + j] * rhs;
+				}
+			}
+			return ret;
+		}
 };
 
 template <typename K>
 std::ostream& operator<<(std::ostream &out, const Matrix<K> &rhs) {
 	auto [rows, cols] = rhs.size();
+	out << "[";
 	for (std::size_t i = 0; i < rows; i++) {
 		out << "[";
 		for (std::size_t j = 0; j < cols; j++) {
 			out << rhs(i, j);
 			if (j + 1 < cols) {
-				out << ",";
+				out << ", ";
 			}
 		}
 		out << "]";
@@ -85,5 +125,6 @@ std::ostream& operator<<(std::ostream &out, const Matrix<K> &rhs) {
 			out << "\n";
 		}
 	}
+	out << "]";
 	return out;
 }
