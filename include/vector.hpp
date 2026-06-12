@@ -47,7 +47,7 @@ class Vector {
 			}
 		}
 
-		K dot(const Vector<K> &rhs) {
+		K dot(const Vector<K> &rhs) const {
 			if (this->size() != rhs.size()) throw std::runtime_error("[dot] Different vector size\n");
 			K ret{};
 			for (std::size_t i = 0; i < vec.size(); i++) {
@@ -56,7 +56,7 @@ class Vector {
 			return ret;
 		}
 
-		K norm_1(void) {
+		K norm_1(void) const {
 			K ret{};
 			for (std::size_t i = 0; i < vec.size(); i++) {
 				ret += std::abs(vec[i]);
@@ -64,7 +64,7 @@ class Vector {
 			return ret;
 		}
 
-		K norm(void) {
+		K norm(void) const {
 			K ret{};
 			for (std::size_t i = 0; i < vec.size(); i++) {
 				ret += vec[i] * vec[i];
@@ -72,7 +72,7 @@ class Vector {
 			return std::sqrt(ret);
 		}
 
-		K norm_inf(void) {
+		K norm_inf(void) const {
 			K ret{};
 			for (std::size_t i = 0; i < vec.size(); i++) {
 				ret = std::max(std::abs(ret), vec[i]);
