@@ -8,7 +8,7 @@ class Vector {
 		std::vector<K> vec;
 
 	public:
-		Vector(std::initializer_list<K> values) :  vec(values) {}
+		Vector(std::initializer_list<K> values) : vec(values) {}
 		Vector& operator=(const Vector<K> &rhs) {
 			if (this == &rhs) return *this;
 			vec = rhs.vec;
@@ -17,12 +17,14 @@ class Vector {
 		Vector(const Vector<K> &rhs) : vec(rhs.vec) {}
 		~Vector() {}
 
-		K& operator[](std::size_t i) {
-			return vec[i];
+		K& operator[](std::size_t idx) {
+			if (idx >= vec.size()) throw std::out_of_range("Invalid vector index\n");
+			return vec[idx];
 		}
 
-		const K& operator[](std::size_t i) const {
-			return vec[i];
+		const K& operator[](std::size_t idx) const {
+			if (idx >= vec.size()) throw std::out_of_range("Invalid vector index\n");
+			return vec[idx];
 		}
 
 		std::size_t size(void) const {
@@ -30,14 +32,14 @@ class Vector {
 		}
 
 		void add(const Vector<K> &rhs) {
-			if (vec.size() != rhs.vec.size()) throw std::runtime_error("vector size different\n");
+			if (vec.size() != rhs.vec.size()) throw std::runtime_error("Different vector size\n");
 			for (std::size_t i = 0; i < vec.size(); i++) {
 				vec[i] += rhs.vec[i];
 			}
 		}
 
 		void sub(const Vector<K> &rhs) {
-			if (vec.size() != rhs.vec.size()) throw std::runtime_error("vector size different\n");
+			if (vec.size() != rhs.vec.size()) throw std::runtime_error("Different vector size\n");
 			for (std::size_t i = 0; i < vec.size(); i++) {
 				vec[i] -= rhs.vec[i];
 			}
