@@ -4,6 +4,7 @@
 #include <utility>
 #include <stdexcept>
 #include <iostream>
+#include "vector.hpp"
 
 template <typename K>
 class Matrix {
@@ -60,6 +61,31 @@ class Matrix {
 			for (std::size_t i = 0; i < mat.size(); i++) {
 				mat[i] *= scalar;
 			}
+		}
+
+		Vector<K> mul_vec(const Vector<K> &rhs) const {
+			if (cols != rhs.size()) throw std::runtime_error("[mul_vec] Different matrix cols and vector size\n");
+			Vector<K> ret(rhs.size());
+			for (std::size_t i = 0; i < rows; i++) {
+				for (std::size_t j = 0; j < rhs.size(); j++) {
+					ret[i] = mul_add(mat[i * cols + j], rhs[j], ret[i]);
+				}
+			}
+			return ret;
+		}
+
+		Matrix<K> mul_mat(const Matrix<K> &rhs) const {
+			auto [rhsRows, rhsCols] = rhs.size();
+			if (cols != rhsRows) throw std::runtime_error("[mul_mat] Dirrerent matrix cols and matrix rows\n");
+			Matrix<K> ret(cols, rhsRows);
+			for (std::size_t i = 0; i < rows; i++) {
+				for (std::size_t j = 0; j < rhsCols; j++) {
+					for (std::size_t k = 0; k < cols; k++) {
+						ret(i, j) = mul_add(mat[i * rows + k], rhs(k, j), ret(i, j));
+					}
+				}
+			}
+			return ret;
 		}
 
 

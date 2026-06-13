@@ -33,7 +33,20 @@ K angle_cos(const Vector<K> u, const Vector<K> v) {
 	K norm_u = u.norm();
 	K norm_v = v.norm();
 
-	if (norm_u == K{} || norm_v == K{}) throw std::runtime_error("[angle_cos] contain zero vector\n");
+	if (norm_u == K{} || norm_v == K{}) throw std::runtime_error("[angle_cos] One of the vector norm is zero\n");
 
 	return u.dot(v) / (u.norm() * v.norm());
+}
+
+template <typename K>
+Vector<K> cross_product(const Vector<K> &u, const Vector<K> &v) {
+	if (u.size() != 3 || v.size() != 3) throw std::runtime_error("[cross_product] One of the vector is not 3 dimension\n");
+	Vector<K> ret(u.size());
+	for (std::size_t i = 0; i < ret.size(); i++) {
+		int idx1 = (i + 1) % ret.size();
+		int idx2 = (i + 2) % ret.size();
+		ret[i] = u[idx1] * v[idx2];
+		ret[i] -= u[idx2] * v[idx1];
+	}
+	return ret;
 }
