@@ -88,11 +88,21 @@ class Matrix {
 			return ret;
 		}
 
-		K trace(void) {
+		K trace(void) const {
 			if (rows != cols) throw std::runtime_error("[trace] Matrix not sqarue\n");
 			K ret{};
 			for (std::size_t i = 0; i < rows; i++) {
 				ret += mat[i * cols + i];
+			}
+			return ret;
+		}
+
+		Matrix<K> transpose(void) const {
+			Matrix<K> ret(cols, rows);
+			for (std::size_t i = 0; i < rows; i++) {
+				for (std::size_t j = 0; j < cols; j++) {
+					ret(j, i) = mat[i * cols + j];
+				}
 			}
 			return ret;
 		}
