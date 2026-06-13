@@ -76,7 +76,7 @@ class Matrix {
 
 		Matrix<K> mul_mat(const Matrix<K> &rhs) const {
 			auto [rhsRows, rhsCols] = rhs.size();
-			if (cols != rhsRows) throw std::runtime_error("[mul_mat] Dirrerent matrix cols and matrix rows\n");
+			if (cols != rhsRows) throw std::runtime_error("[mul_mat] Different matrix cols and matrix rows\n");
 			Matrix<K> ret(cols, rhsRows);
 			for (std::size_t i = 0; i < rows; i++) {
 				for (std::size_t j = 0; j < rhsCols; j++) {
@@ -84,6 +84,15 @@ class Matrix {
 						ret(i, j) = mul_add(mat[i * rows + k], rhs(k, j), ret(i, j));
 					}
 				}
+			}
+			return ret;
+		}
+
+		K trace(void) {
+			if (rows != cols) throw std::runtime_error("[trace] Matrix not sqarue\n");
+			K ret{};
+			for (std::size_t i = 0; i < rows; i++) {
+				ret += mat[i * cols + i];
 			}
 			return ret;
 		}
