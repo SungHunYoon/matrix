@@ -8,13 +8,13 @@ int main(int argc, char *argv[]) {
 	(void)argv;
 
 	Matrix<float> u = {{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}};
-	std::cout << u.inverse() << "\n";
+	std::cout << u.rank() << "\n";
 
-	u = {{2.0f, 0.0f, 0.0f}, {0.0f, 2.0f, 0.0f}, {0.0f, 0.0f, 2.0f}};
-	std::cout << u.inverse() << "\n";
+	u = {{1.0f, 2.0f, 0.0f, 0.0f}, {2.0f, 4.0f, 0.0f, 0.0f}, {-1.0f, 2.0f, 1.0f, 1.0f}};
+	std::cout << u.rank() << "\n";
 
-	u = {{8.0f, 5.0f, -2.0f}, {4.0f, 7.0f, 20.0f}, {7.0f, 6.0f, 1.0f}};
-	std::cout << u.inverse() << "\n";
+	u = {{8.0f, 5.0f, -2.0f}, {4.0f, 7.0f, 20.0f}, {7.0f, 6.0f, 1.0f}, {21.0f, 18.0f, 7.0f}};
+	std::cout << u.rank() << "\n";
 
 	return 0;
 }

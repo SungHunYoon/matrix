@@ -232,6 +232,23 @@ class Matrix {
 			return right;
 		}
 
+		std::size_t rank(void) {
+			Matrix<K> rref = this->row_echelon();
+			const K epsilon = static_cast<K>(1e-6);
+			std::size_t rank = 0;
+			for (std::size_t i = 0; i < rows; i++) {
+				bool isZeroRow = true;
+				for (std::size_t j = 0; j < cols; j++) {
+					if (std::abs(rref(i, j)) >= epsilon) {
+						isZeroRow = false;
+					}
+				}
+				if (!isZeroRow) rank++;
+			}
+			return rank;
+		}
+
+
 		K& operator()(std::size_t row, std::size_t col) {
 			if (row >= rows || col >= cols) throw std::out_of_range("[operator()] Invalid matrix index\n");
 			return mat[row * cols + col];
