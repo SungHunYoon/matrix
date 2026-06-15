@@ -183,6 +183,55 @@ class Matrix {
 			return det;
 		}
 
+		Matrix<K> inverse(void) const {
+			if (rows != cols) throw std::runtime_error("[inverse] Matrix is not sqaure\n");
+			const K epsilon = static_cast<K>(1e-6);
+			Matrix<K> left(*this), right(rows, cols);
+			for (std::size_t i = 0; i < rows; i++) {
+				right(i, i) = static_cast<K>(1);
+			}
+			std::size_t pivot_row = 0;
+			for (std::size_t col = 0; col < cols && pivot_row < rows; col++) {
+				std::size_t pivot = col;
+				for (std::size_t i = pivot_row + 1; i < rows; i++) {
+					if (std::abs(left(i, col)) > std::abs(left(pivot, col))) {
+						pivot = i;
+					}
+				}
+				if (std::abs(left(pivot, col)) < epsilon) continue;
+				if (pivot != pivot_row) {
+					for (std::size_t i = 0; i < cols; i++) {
+						std::swap(left(pivot, i), left(pivot_row, i));
+						std::swap(right(pivot, i), right(pivot_row, i));
+					}
+				}
+				K pivot_value = left(pivot_row, col);
+				for (std::size_t i = 0; i < cols; i++) {
+					left(pivot_row, i) /= pivot_value;
+					right(pivot_row, i) /= pivot_value;
+				}
+				for (std::size_t i = 0; i < rows; i++) {
+					if (i == pivot_row) continue;
+					K factor = left(i, col);
+					if (std::abs(factor) < epsilon) continue;
+					for (std::size_t j = 0; j < cols; j++) {
+						left(i, j) -= factor * left(pivot_row, j);
+						right(i, j) -= factor * right(pivot_row, j);
+					}
+				}
+				pivot_row++;
+			}
+			if (pivot_row != rows) throw std::runtime_error("[inverse] Determinant is zero\n");
+			for (std::size_t i = 0; i < rows; i++) {
+				for (std::size_t j = 0; j < cols; j++) {
+					if (std::abs(right(i, j)) < epsilon) {
+						right(i, j) = K{};
+					}
+				}
+			}
+			return right;
+		}
+
 		K& operator()(std::size_t row, std::size_t col) {
 			if (row >= rows || col >= cols) throw std::out_of_range("[operator()] Invalid matrix index\n");
 			return mat[row * cols + col];
