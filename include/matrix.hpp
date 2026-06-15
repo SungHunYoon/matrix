@@ -149,6 +149,39 @@ class Matrix {
 			return ret;
 		}
 
+		K determinant(void) const {
+			if (rows != cols) throw std::runtime_error("[determinant] Matrix is not square\n");
+
+			Matrix<K> tmp(*this);
+			const K epsilon = static_cast<K>(1e-6);
+			K det = static_cast<K>(1);
+			for (std::size_t col = 0; col < rows; col++) {
+				std::size_t pivot = col;
+				for (std::size_t i = col + 1; i < rows; i++) {
+					if (std::abs(tmp(i, col)) > std::abs(tmp(pivot, col))) {
+						pivot = i;
+					}
+				}
+				if (std::abs(tmp(pivot, col)) < epsilon) {
+					return K{};
+				}
+				if (pivot != col) {
+					for (std::size_t i = 0; i < cols; i++) {
+						std::swap(tmp(col, i), tmp(pivot, i));
+					}
+					det = -det;
+				}
+				K pivot_value = tmp(col, col);
+				det *= pivot_value;
+				for (std::size_t i = col + 1; i < rows; i++) {
+					K factor = tmp(i, col) / pivot_value;
+					for (std::size_t j = col; j < cols; j++) {
+						tmp(i, j) -= factor * tmp(col, j);
+					}
+				}
+			}
+			return det;
+		}
 
 		K& operator()(std::size_t row, std::size_t col) {
 			if (row >= rows || col >= cols) throw std::out_of_range("[operator()] Invalid matrix index\n");
