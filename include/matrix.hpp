@@ -107,6 +107,48 @@ class Matrix {
 			return ret;
 		}
 
+		Matrix<K> row_echelon(void) const {
+			Matrix<K> ret(*this);
+
+			const K epsilon = static_cast<K>(1e-6);
+			std::size_t pivot_row = 0;
+			for (std::size_t col = 0; col < cols && pivot_row < rows; col++) {
+				std::size_t pivot = pivot_row;
+				while (pivot < rows && std::abs(ret(pivot, col)) < epsilon) {
+					pivot++;
+				}
+				if (pivot == rows) {
+					continue;
+				}
+				if (pivot != pivot_row) {
+					for (std::size_t i = 0; i < cols; i++) {
+						std::swap(ret(pivot, i), ret(pivot_row, i));
+					}
+				}
+				K pivot_value = ret(pivot_row, col);
+				for (std::size_t i = 0; i < cols; i++) {
+					ret(pivot_row, i) /= pivot_value;
+				}
+				for (std::size_t i = 0; i < rows; i++) {
+					if (i == pivot_row) continue;
+					K factor = ret(i, col);
+					if (std::abs(factor) < epsilon) continue;
+					for (std::size_t j = 0; j < cols; j++) {
+						ret(i, j) -= factor * ret(pivot_row, j);
+					}
+				}
+				pivot_row++;
+			}
+			for (std::size_t i = 0; i < rows; i++) {
+				for (std::size_t j = 0; j < cols; j++) {
+					if (std::abs(ret(i, j)) < epsilon) {
+						ret(i, j) = K{};
+					}
+				}
+			}
+			return ret;
+		}
+
 
 		K& operator()(std::size_t row, std::size_t col) {
 			if (row >= rows || col >= cols) throw std::out_of_range("[operator()] Invalid matrix index\n");
