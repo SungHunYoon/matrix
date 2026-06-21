@@ -75,7 +75,7 @@ class Vector {
 		K norm_inf(void) const {
 			K ret{};
 			for (std::size_t i = 0; i < vec.size(); i++) {
-				ret = std::max(std::abs(ret), vec[i]);
+				ret = std::max(ret, static_cast<K>(std::abs(vec[i])));
 			}
 			return ret;
 		}

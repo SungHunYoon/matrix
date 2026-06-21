@@ -66,7 +66,7 @@ class Matrix {
 
 		Vector<K> mul_vec(const Vector<K> &rhs) const {
 			if (cols != rhs.size()) throw std::runtime_error("[mul_vec] Different matrix cols and vector size\n");
-			Vector<K> ret(rhs.size());
+			Vector<K> ret(rows);
 			for (std::size_t i = 0; i < rows; i++) {
 				for (std::size_t j = 0; j < rhs.size(); j++) {
 					ret[i] = mul_add(mat[i * cols + j], rhs[j], ret[i]);
@@ -78,11 +78,11 @@ class Matrix {
 		Matrix<K> mul_mat(const Matrix<K> &rhs) const {
 			auto [rhsRows, rhsCols] = rhs.size();
 			if (cols != rhsRows) throw std::runtime_error("[mul_mat] Different matrix cols and matrix rows\n");
-			Matrix<K> ret(cols, rhsRows);
+			Matrix<K> ret(rows, rhsCols);
 			for (std::size_t i = 0; i < rows; i++) {
 				for (std::size_t j = 0; j < rhsCols; j++) {
 					for (std::size_t k = 0; k < cols; k++) {
-						ret(i, j) = mul_add(mat[i * rows + k], rhs(k, j), ret(i, j));
+						ret(i, j) = mul_add(mat[i * cols + k], rhs(k, j), ret(i, j));
 					}
 				}
 			}
@@ -266,7 +266,7 @@ class Matrix {
 			Matrix<K> ret(rhsRows, rhsCols);
 			for (std::size_t i = 0; i < rows; i++) {
 				for (std::size_t j = 0; j < cols; j++) {
-					ret(i, j) = mat[i] + rhs(i, j);
+					ret(i, j) = mat[i * cols + j] + rhs(i, j);
 				}
 			}
 			return ret;
@@ -278,7 +278,7 @@ class Matrix {
 			Matrix<K> ret(rhsRows, rhsCols);
 			for (std::size_t i = 0; i < rows; i++) {
 				for (std::size_t j = 0; j < cols; j++) {
-					ret(i, j) = mat[i] - rhs(i, j);
+					ret(i, j) = mat[i * cols + j] - rhs(i, j);
 				}
 			}
 			return ret;
