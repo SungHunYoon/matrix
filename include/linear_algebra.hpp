@@ -50,3 +50,15 @@ Vector<K> cross_product(const Vector<K> &u, const Vector<K> &v) {
 	}
 	return ret;
 }
+
+template <typename K>
+Matrix<K> projection(K fov, K ratio, K near, K far) {
+	K f = 1.0f / std::tan(fov / 2.0f);
+
+	return Matrix<K>{
+		{f / ratio, 0.0f, 0.0f, 0.0f},
+		{0.0f, f, 0.0f, 0.0f},
+		{0.0f, 0.0f, far / (near - far), -1.0f},
+		{0.0f, 0.0f, (far * near) / (near - far), 0.0f}
+	};
+}

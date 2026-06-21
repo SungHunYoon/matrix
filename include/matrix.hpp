@@ -2,6 +2,7 @@
 
 #include <vector>
 #include <utility>
+#include <complex>
 #include <stdexcept>
 #include <iostream>
 #include "vector.hpp"
@@ -110,7 +111,7 @@ class Matrix {
 		Matrix<K> row_echelon(void) const {
 			Matrix<K> ret(*this);
 
-			const K epsilon = static_cast<K>(1e-6);
+			const double epsilon = 1e-6;
 			std::size_t pivot_row = 0;
 			for (std::size_t col = 0; col < cols && pivot_row < rows; col++) {
 				std::size_t pivot = pivot_row;
@@ -153,7 +154,7 @@ class Matrix {
 			if (rows != cols) throw std::runtime_error("[determinant] Matrix is not square\n");
 
 			Matrix<K> tmp(*this);
-			const K epsilon = static_cast<K>(1e-6);
+			const double epsilon = 1e-6;
 			K det = static_cast<K>(1);
 			for (std::size_t col = 0; col < rows; col++) {
 				std::size_t pivot = col;
@@ -185,7 +186,7 @@ class Matrix {
 
 		Matrix<K> inverse(void) const {
 			if (rows != cols) throw std::runtime_error("[inverse] Matrix is not sqaure\n");
-			const K epsilon = static_cast<K>(1e-6);
+			const double epsilon = 1e-6;
 			Matrix<K> left(*this), right(rows, cols);
 			for (std::size_t i = 0; i < rows; i++) {
 				right(i, i) = static_cast<K>(1);
@@ -234,7 +235,7 @@ class Matrix {
 
 		std::size_t rank(void) {
 			Matrix<K> rref = this->row_echelon();
-			const K epsilon = static_cast<K>(1e-6);
+			const double epsilon = 1e-6;
 			std::size_t rank = 0;
 			for (std::size_t i = 0; i < rows; i++) {
 				bool isZeroRow = true;
